@@ -1,11 +1,13 @@
 import sys
 import subprocess
-if len(sys.argv) < 2:
-    print("Usage: python recon.py <target>")
-    sys.exit(1)
-target = sys.argv[1]
+import argparse
+parser = argparse.ArgumentParser(description="A CLI wrapper of nmap, WIP for a non-wrapped port scanner")
+parser.add_argument("target", type=str, help="target is the Host or IP you wish to scan")
+parser.add_argument("-p", "--ports", type=str, help="Specify to nmap what ports to scan")
+parser.add_argument("-o", "--output", type=str, help="Also write the results to this file, in the same format as the screen output")
+args = parser.parse_args()
 try:
-    result = subprocess.run(["nmap","-sV",target],capture_output=True, text=True)
+    result = subprocess.run(["nmap","-sV",args.target],capture_output=True, text=True)
 except FileNotFoundError:
     print("nmap not found, is it installed and on your PATH?")
     sys.exit(1)
