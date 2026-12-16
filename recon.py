@@ -6,8 +6,11 @@ parser.add_argument("target", type=str, help="target is the Host or IP you wish 
 parser.add_argument("-p", "--ports", type=str, help="Specify to nmap what ports to scan")
 parser.add_argument("-o", "--output", type=str, help="Also write the results to this file, in the same format as the screen output")
 args = parser.parse_args()
+cmd = ["nmap","-sV",args.target]
+if args.ports:
+    cmd.extend(["-p",args.ports])
 try:
-    result = subprocess.run(["nmap","-sV",args.target],capture_output=True, text=True)
+    result = subprocess.run(cmd,capture_output=True, text=True)
 except FileNotFoundError:
     print("nmap not found, is it installed and on your PATH?")
     sys.exit(1)
