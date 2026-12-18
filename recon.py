@@ -8,9 +8,9 @@ parser.add_argument("-p", "--ports", type=str, help="Specify to nmap what ports 
 parser.add_argument("-o", "--output", type=str, help="Also write the results to this file, in the same format as the screen output")
 args = parser.parse_args()
 def run_scan(target,ports):
-    cmd = ["nmap","-sV",args.target]
-    if args.ports:
-        cmd.extend(["-p",args.ports])
+    cmd = ["nmap","-sV",target]
+    if ports:
+        cmd.extend(["-p",ports])
     try:
         result = subprocess.run(cmd,capture_output=True, text=True)
     except FileNotFoundError:
@@ -27,7 +27,12 @@ def parse_output(raw):
             port = parts[0]
             service = parts[2]
             version = " ".join(parts[3:])
-            print(f"{port:<10}{service:<12}{version}")
+            ls.append((port,service,version))
     return ls
-raw = run_scan(args.target, args.ports)
-print(parse_output(raw))
+
+def print_results(results):
+    for res in results:
+        print(f"{res[0]}\t{res[1]}\t{res[2]}")
+raw = run_scan(args.target,args.ports)
+results = parse_output(raw)
+print_results(results)
